@@ -32,6 +32,7 @@ General Transformations
 
     x + y    =>   rep (abs x + abs y)
 
+
 Recursion
 ---------
 
@@ -40,6 +41,11 @@ Recursion
     f = fix (rep . (\f' -> ... f' ...) . abs) -- Not too sure about this one...
 
 **TODO**: Figure out how to transform this into a `while` call. Base case analysis might be necessary.
+
+Ideas:
+
+- A CPS transform could be applied to allow for a `break` (with similar semantics as a C-like language), then represent loops as infinite loops with breaking `cond`s. Would this mess up the GPU pipeline, if it could be implemented?
+
 
 If nothing else applies...
 --------------------------
