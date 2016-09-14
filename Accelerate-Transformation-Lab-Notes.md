@@ -44,7 +44,7 @@ Recursion
 
 Ideas:
 
-- A CPS transform could be applied to allow for a `break` (with similar semantics as a C-like language), then represent loops as infinite loops with breaking `cond`s. Would this mess up the GPU pipeline, if it could be implemented?
+- A CPS transform could be applied to allow for a `break` (with similar semantics as a C-like language), then represent loops as infinite loops with breaking `cond`s. Would something like this mess up the GPU pipeline, if it could be implemented? This would also require either implementing a general lambda transformation or a transformation that specifically targets the subset of CPS code whose only form of CPS-style control flow is breaking.
 
 
 If nothing else applies...
