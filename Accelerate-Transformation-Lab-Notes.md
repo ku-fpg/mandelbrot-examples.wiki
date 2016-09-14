@@ -16,5 +16,5 @@ Top-level
 
     generateImage (toRGBF f) w h
       =>
-    genRGBF (interpretResult (run (generate dimensions (indexing2 f))))
+    genRGBF (interpretResult (run (generate dimensions (indexing2 (abs f)))))
             w h
