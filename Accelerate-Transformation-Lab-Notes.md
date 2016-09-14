@@ -38,3 +38,10 @@ Recursion
     f = ... f ...
       =>
     f = fix (rep . (\f' -> ... f' ...) . abs) -- Not too sure about this one...
+
+If nothing else applies...
+--------------------------
+
+    abs f => abs {inlined f}
+
+Then try to continue with the transformation. If nothing applies again and nothing is of the form `abs f` where `f` is an identifier, then terminate.
