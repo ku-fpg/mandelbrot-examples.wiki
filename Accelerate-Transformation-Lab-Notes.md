@@ -53,4 +53,4 @@ If nothing else applies...
 
     abs f => abs (... {inlined f} ...)
 
-Then try to continue with the transformation. If nothing applies again and nothing is of the form `abs f` where `f` is an identifier, then terminate.
+Then try to continue with the transformation. If nothing applies again and nothing is of the form `abs f` where `f` is an identifier, then terminate. If `f` cannot be inlined, also terminate.
