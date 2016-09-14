@@ -18,3 +18,23 @@ Top-level
       =>
     genRGBF (interpretResult (run (generate dimensions (indexing2 (abs f)))))
             w h
+
+General Transformations
+-----------------------
+
+    abs (rep x) => x
+
+    abs (if b then t else f)
+      =>
+    rep (cond (abs b) (abs t) (abs f))
+
+    x >= y   =>   rep (abs x >=* abs y)
+
+    x + y    =>   rep (abs x + abs y)
+
+Recursion
+---------
+
+    f = ... f ...
+      =>
+    f = fix (rep . (\f' -> ... f' ...) . abs) -- Not too sure about this one...
