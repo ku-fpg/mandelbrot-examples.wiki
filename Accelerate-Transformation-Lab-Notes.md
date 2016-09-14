@@ -39,6 +39,8 @@ Recursion
       =>
     f = fix (rep . (\f' -> ... f' ...) . abs) -- Not too sure about this one...
 
+**TODO**: Figure out how to transform this into a `while` call. Base case analysis might be necessary.
+
 If nothing else applies...
 --------------------------
 
