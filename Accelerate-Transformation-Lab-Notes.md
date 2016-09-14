@@ -4,7 +4,8 @@ Givens
     abs :: a -> Acc a
     rep :: Acc a -> a
 
-    dimensions = constant (Z :. width :. height) -- To simplify talking about transformations in these notes
+       -- To simplify talking about transformations in these notes:
+    dimensions = constant (Z :. width :. height)
 
 (possibly with some type restrictions on `abs`)
 
