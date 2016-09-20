@@ -7,7 +7,7 @@ Givens
        -- To simplify talking about transformations in these notes:
     dimensions = constant (Z :. width :. height)
 
-(possibly with some type restrictions on `abs`)
+(With some type restrictions on `abs`. See the [page on the Wiki "Notes on types"](https://github.com/ku-fpg/mandelbrot-examples/wiki/Notes-on-Types) for more information on these restrictions).
 
 Transformation
 ==============
