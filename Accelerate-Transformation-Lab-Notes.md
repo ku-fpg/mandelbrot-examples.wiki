@@ -37,7 +37,7 @@ General Transformations
 Recursion
 ---------
 
-**New idea**
+**Idea**
 
 Start by turning the recursive function into something that does one step of the recursion. In the general case, something like a CPS transformation will be necessary to turn everything into tail calls (and then lambdas would need to be eliminated somehow), but for the time being we will assume that we only have tail recursion (which is the case in the mandelbrot example).
 
@@ -67,7 +67,9 @@ oneStep = abs . go' id . rep -- Note: We might want to write this in a pointful
 
 Incidentally, HERMIT already has a command (`fix-intro`) which will perform this sort of transformation to `fix` automatically.
 
-We can avoid potentially complicated matching-up of base conditions to base cases by running an extra step.
+This seems very similar to the worker/wrapper transformations.
+
+We can avoid potentially complicated matching-up of base conditions to base cases by running an extra step (this will be shown at the end of the section).
 
 Now, we find all of the conditional branches in the original `go` where `go` is not free (since these cannot be recursive if `go` is not free in them). We can, for the time being, say that these are ultimately "remembered" as a function:
 
