@@ -72,16 +72,20 @@ Now, we find all of the conditional branches in the original `go` where `go` is 
 negCond = \(n, x, y) -> n >= maxIters || x*x + y*y >= 4
 ```
 
-Now we should be able to express this at each `go` call site using the Accelerate `while` like this
+Now we should be able to express this at each `go` call site
 
 ```
-oneStep (while (not . negCond)
-               go'
-               <initial value>)
+... (go initialValue) ...
 ```
 
-where `<initial value>` is the original argument to `go` at the call site.
+using the Accelerate `while` like this
 
+```
+... (oneStep (while (not . negCond)
+                    go'
+                    initialValue)
+...
+```
 
 If nothing else applies...
 --------------------------
