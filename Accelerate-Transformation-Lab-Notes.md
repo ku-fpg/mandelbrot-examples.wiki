@@ -59,7 +59,8 @@ go' k (n, x, y)
   | otherwise      = k (n+1, (x*x + y*y + scaledX), (2*x*y + scaledY))
 
 go      = fix go'
-oneStep = abs . go' id . rep -- Note: we might want to write this in a pointful style to avoid dealing with (.)
+oneStep = abs . go' id . rep -- Note: We might want to write this in a pointful
+                             -- style to avoid dealing with (.) unnecessarily.
 ```
 
 (Note: I haven't type checked the definition of `oneStep` yet. The `abs` and `rep` could be in the wrong spot.)
