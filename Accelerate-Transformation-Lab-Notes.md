@@ -85,7 +85,7 @@ using the Accelerate `while` like this
 ```
 ... (oneStep (while (not . notCond)
                     oneStep
-                    initialValue) ...
+                    initialValue)) ...
 ```
 
 Here, the outer `oneStep` application calculates the value for the appropriate base case.
