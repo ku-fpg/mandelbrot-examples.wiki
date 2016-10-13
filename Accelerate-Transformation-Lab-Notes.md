@@ -69,7 +69,7 @@ We can avoid potentially complicated matching-up of base conditions to base case
 Now, we find all of the conditional branches in the original `go` where `go` is not free (since these cannot be recursive if `go` is not free in them). We can, for the time being, say that these are ultimately "remembered" as a function (after the other basic transformations are applied):
 
 ```
-notCond = \(n, x, y) -> n >=* maxIters ||* x*x + y*y >=* 4
+notCond = \(n, x, y) -> (n >=* maxIters) ||* (x*x + y*y >=* 4)
 ```
 
 I suspect this will be the trickiest part.
