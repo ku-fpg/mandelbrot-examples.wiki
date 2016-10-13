@@ -39,7 +39,7 @@ Recursion
 
 **New idea**
 
-Start by turning the recursive function into something that does one step of the recursion. In the general case, something like a CPS transformation will be necessary to turn everything into tail calls, but for the time being we will assume that we only have tail recursion (which is the case in the mandelbrot example).
+Start by turning the recursive function into something that does one step of the recursion. In the general case, something like a CPS transformation will be necessary to turn everything into tail calls (and then lambdas would need to be eliminated somehow), but for the time being we will assume that we only have tail recursion (which is the case in the mandelbrot example).
 
 Concretely,
 
