@@ -58,9 +58,11 @@ go' k (n, x, y)
   | x*x + y*y >= 4 = (n/maxIters, 0, 0)
   | otherwise      = k (n+1, (x*x + y*y + scaledX), (2*x*y + scaledY))
 
-go      = fix go'
-oneStep = go' id
+go          = fix go'
+oneStep arg = abs (go' id (rep arg))
 ```
+
+(Note: I haven't type checked the definition of `oneStep` yet. The `abs` and `rep` could be in the wrong spot.)
 
 Incidentally, HERMIT already has a command (`fix-intro`) which will perform this sort of transformation to `fix` automatically.
 
