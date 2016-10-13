@@ -93,8 +93,6 @@ using the Accelerate `while` like this
 
 Here, the outer `oneStep` application calculates the value for the appropriate base case.
 
-Note: The other basic transformations will need to be applied first for this to type check, but this is omitted here for easier reading.
-
 If nothing else applies...
 --------------------------
 
