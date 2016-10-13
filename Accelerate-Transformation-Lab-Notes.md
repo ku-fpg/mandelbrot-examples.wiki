@@ -37,15 +37,42 @@ General Transformations
 Recursion
 ---------
 
-    f = ... f ...
-      =>
-    f = fix (rep . (\f' -> ... f' ...) . abs) -- Not too sure about this one...
+**New idea**
 
-**TODO**: Figure out how to transform this into a `while` call. Base case analysis might be necessary.
+Start by turning the recursive function into something that does one step of the recursion. In the general case, something like a CPS transformation will be necessary to turn everything into tail calls, but for the time being we will assume that we only have tail recursion (which is the case in the mandelbrot example).
 
-Ideas:
+Concretely,
 
-- A CPS transform could be applied to allow for a `break` (with similar semantics as a C-like language), then represent loops as infinite loops with breaking `cond`s. Would something like this mess up the GPU pipeline, if it could be implemented? This would also require either implementing a general lambda transformation or a transformation that specifically targets the subset of CPS code whose only form of CPS-style control flow is breaking.
+```
+go k (n, x, y)
+  | n >= maxIters  = (0, 0, 1)
+  | x*x + y*y >= 4 = (n/maxIters, 0, 0)
+  | otherwise      = go (n+1, (x*x + y*y + scaledX), (2*x*y + scaledY))
+```
+
+becomes
+
+```
+go' k (n, x, y)
+  | n >= maxIters  = (0, 0, 1)
+  | x*x + y*y >= 4 = (n/maxIters, 0, 0)
+  | otherwise      = k (n+1, (x*x + y*y + scaledX), (2*x*y + scaledY))
+
+go      = fix go'
+oneStep = go' id
+```
+
+We can avoid potentially complicated matching-up of base conditions to base cases by running an extra step.
+
+Now, we find all of the conditional branches in the original `go` where `go` is not free (since these cannot be recursive if `go` is not free in them). We can, for the time being, say that these are ultimately "remembered" as a function `negCond = \(n, x, y) -> n >= maxIters || x*x + y*y >= 4`. Now we should be able to express this at each `go` call site using the Accelerate `while` like this
+
+```
+oneStep (while (not . negCond)
+               go'
+               <initial value>)
+```
+
+where `<initial value>` is the original argument to `go` at the call site.
 
 
 If nothing else applies...
