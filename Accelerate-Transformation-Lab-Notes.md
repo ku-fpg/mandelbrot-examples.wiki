@@ -83,8 +83,7 @@ using the Accelerate `while` like this
 ```
 ... (oneStep (while (not . negCond)
                     go'
-                    initialValue)
-...
+                    initialValue) ...
 ```
 
 If nothing else applies...
