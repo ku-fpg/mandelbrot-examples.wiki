@@ -72,6 +72,8 @@ Now, we find all of the conditional branches in the original `go` where `go` is 
 notCond = \(n, x, y) -> n >=* maxIters ||* x*x + y*y >=* 4
 ```
 
+I suspect this will be the trickiest part.
+
 Now we should be able to express this at each `go` call site
 
 ```
