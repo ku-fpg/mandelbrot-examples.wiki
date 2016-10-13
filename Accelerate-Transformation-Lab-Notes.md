@@ -66,10 +66,10 @@ Incidentally, HERMIT already has a command (`fix-intro`) which will perform this
 
 We can avoid potentially complicated matching-up of base conditions to base cases by running an extra step.
 
-Now, we find all of the conditional branches in the original `go` where `go` is not free (since these cannot be recursive if `go` is not free in them). We can, for the time being, say that these are ultimately "remembered" as a function (after the other basic transformations are applied):
+Now, we find all of the conditional branches in the original `go` where `go` is not free (since these cannot be recursive if `go` is not free in them). We can, for the time being, say that these are ultimately "remembered" as a function:
 
 ```
-notCond = \(n, x, y) -> (n >=* maxIters) ||* (x*x + y*y >=* 4)
+notCond = \(n, x, y) -> (n >= maxIters) || (x*x + y*y >= 4)
 ```
 
 I suspect this will be the trickiest part.
@@ -89,6 +89,8 @@ using the Accelerate `while` like this
 ```
 
 Here, the outer `oneStep` application calculates the value for the appropriate base case.
+
+Note: The other basic transformations will need to be applied first for this to type check, but this is omitted here for easier reading.
 
 If nothing else applies...
 --------------------------
