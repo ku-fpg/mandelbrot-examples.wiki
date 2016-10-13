@@ -86,6 +86,8 @@ using the Accelerate `while` like this
                     initialValue) ...
 ```
 
+Here, the outer `oneStep` application calculates the value for the appropriate base case.
+
 If nothing else applies...
 --------------------------
 
